@@ -2,6 +2,12 @@
 
 API REST realisee avec Node.js, Express et SQLite pour le TP « My Social Networks API v2.0.0 ».
 
+## Documentation Postman publiee
+
+Documentation interactive de l'API : [My Social Networks API](https://galactic-meadow-636854.docs.buildwithfern.com/my-social-networks-api/introduction).
+
+La collection Postman importable est disponible dans [`postman/My-Social-Networks.postman_collection.json`](./postman/My-Social-Networks.postman_collection.json).
+
 ## Installation
 
 ```powershell
