@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "My Social Networks API",
+    "_postman_id": "d8ec5f6c-bc94-4de5-8e96-fd0c2dbb1a21",
+    "description": "Collection complete des services REST pour le TP My Social Networks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "userId", "value": "1" },
+    { "key": "eventId", "value": "1" },
+    { "key": "groupId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health", "description": "Verifie que l'API est disponible." }
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create user",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"Alice\",\n  \"last_name\": \"Martin\",\n  \"email\": \"alice@example.com\",\n  \"avatar\": null\n}" },
+            "url": "{{baseUrl}}/users",
+            "description": "Cree un utilisateur. L'e-mail doit etre unique."
+          }
+        },
+        { "name": "List users", "request": { "method": "GET", "url": "{{baseUrl}}/users" } },
+        { "name": "Get user", "request": { "method": "GET", "url": "{{baseUrl}}/users/{{userId}}" } },
+        {
+          "name": "Update user",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"Alicia\"\n}" },
+            "url": "{{baseUrl}}/users/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Create event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Tech Meetup\",\n  \"description\": \"Presentation API\",\n  \"start_at\": \"2026-12-10T18:00:00Z\",\n  \"end_at\": \"2026-12-10T20:00:00Z\",\n  \"location\": \"Paris\",\n  \"cover_image\": null,\n  \"visibility\": \"public\",\n  \"shopping_list_enabled\": true,\n  \"carpool_enabled\": true\n}" },
+            "url": "{{baseUrl}}/events"
+          }
+        },
+        { "name": "List events", "request": { "method": "GET", "url": "{{baseUrl}}/events" } },
+        { "name": "Get event", "request": { "method": "GET", "url": "{{baseUrl}}/events/{{eventId}}" } },
+        { "name": "Add organizer", "request": { "method": "POST", "url": "{{baseUrl}}/events/{{eventId}}/organizers/{{userId}}" } },
+        { "name": "Add participant", "request": { "method": "POST", "url": "{{baseUrl}}/events/{{eventId}}/participants/{{userId}}" } }
+      ]
+    },
+    {
+      "name": "Groups",
+      "item": [
+        {
+          "name": "Create group",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Developers\",\n  \"description\": \"Communautes developpeurs\",\n  \"type\": \"public\",\n  \"members_can_publish\": true,\n  \"members_can_create_events\": true\n}" },
+            "url": "{{baseUrl}}/groups"
+          }
+        },
+        { "name": "List groups", "request": { "method": "GET", "url": "{{baseUrl}}/groups" } },
+        { "name": "Add member", "request": { "method": "POST", "url": "{{baseUrl}}/groups/{{groupId}}/members/{{userId}}" } },
+        { "name": "Add admin", "request": { "method": "POST", "url": "{{baseUrl}}/groups/{{groupId}}/admins/{{userId}}" } }
+      ]
+    },
+    {
+      "name": "Threads",
+      "item": [
+        {
+          "name": "Create event thread",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Organisation\",\n  \"event_id\": {{eventId}}\n}" },
+            "url": "{{baseUrl}}/threads"
+          }
+        },
+        {
+          "name": "Post message",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"author_id\": {{userId}},\n  \"content\": \"Je viens avec du materiel.\"\n}" },
+            "url": "{{baseUrl}}/threads/1/messages"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Albums",
+      "item": [
+        {
+          "name": "Create album",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"event_id\": {{eventId}},\n  \"name\": \"Photos officielles\"\n}" },
+            "url": "{{baseUrl}}/albums"
+          }
+        },
+        {
+          "name": "Post photo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"publisher_id\": {{userId}},\n  \"url\": \"https://example.com/photo.jpg\",\n  \"caption\": \"Debut de l'evenement\"\n}" },
+            "url": "{{baseUrl}}/albums/1/photos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Polls",
+      "item": [
+        {
+          "name": "Create poll",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"creator_id\": {{userId}},\n  \"title\": \"Quel sujet ?\"\n}" },
+            "url": "{{baseUrl}}/events/{{eventId}}/polls"
+          }
+        },
+        {
+          "name": "Add question",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"text\": \"Quelle technologie preferez-vous ?\"\n}" },
+            "url": "{{baseUrl}}/polls/1/questions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ticketing",
+      "item": [
+        {
+          "name": "Create ticket type",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"organizer_id\": {{userId}},\n  \"name\": \"Standard\",\n  \"amount\": 10,\n  \"quantity\": 100,\n  \"one_per_person\": true\n}" },
+            "url": "{{baseUrl}}/events/{{eventId}}/ticket-types",
+            "description": "Reserve aux evenements publics. Seul un organisateur peut creer un type."
+          }
+        },
+        {
+          "name": "Buy ticket",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"Alice\",\n  \"last_name\": \"Martin\",\n  \"address\": \"10 Rue Exemple, Paris\",\n  \"email\": \"alice@example.com\"\n}" },
+            "url": "{{baseUrl}}/ticket-types/1/tickets"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shopping list",
+      "item": [
+        {
+          "name": "Add item",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"contributor_id\": {{userId}},\n  \"name\": \"Water\",\n  \"quantity\": \"6 bottles\",\n  \"arrival_at\": \"2026-12-10T17:30:00Z\"\n}" },
+            "url": "{{baseUrl}}/events/{{eventId}}/shopping-items"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Carpools",
+      "item": [
+        {
+          "name": "Create carpool",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"driver_id\": {{userId}},\n  \"departure_location\": \"Paris Gare de Lyon\",\n  \"departure_at\": \"2026-12-10T16:00:00Z\",\n  \"price\": 12,\n  \"available_seats\": 3,\n  \"max_detour_minutes\": 30\n}" },
+            "url": "{{baseUrl}}/events/{{eventId}}/carpools"
+          }
+        }
+      ]
+    }
+  ]
+}
